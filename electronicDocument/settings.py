@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'sslserver',
+    'captcha',
     'index',
     'user',
     'ranking',
@@ -85,7 +86,7 @@ WSGI_APPLICATION = 'electronicDocument.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'documentdb',
+        'NAME': 'testdocumnet',
         'USER': 'root',
         'PASSWORD': '1619553792',
         'HOST': '127.0.0.1',
@@ -124,7 +125,7 @@ USE_I18N = True
 
 USE_L10N = True
 
-USE_TZ = True
+USE_TZ = False
 
 
 # Static files (CSS, JavaScript, Images)
@@ -137,3 +138,32 @@ STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+CAPTCHA_FIELD_TEMPLATE = BASE_DIR + "templates/new_style.html"
+# Django Simple Captcha的基本配置
+# 设置验证码的显示顺序
+# 一个验证码识别包含文本输入框、隐藏域和验证码图片
+# CAPTCHA_OUTPUT_FORMAT是设置三者的显示顺序
+CAPTCHA_OUTPUT_FORMAT = '%(text_field)s %(hidden_field)s %(image)s'
+# 设置图片噪点
+CAPTCHA_NOISE_FUNCTIONS = ( # 设置样式
+                            'captcha.helpers.noise_null',
+                            # 设置干扰线
+                           'captcha.helpers.noise_arcs',
+                            # 设置干扰点
+                           'captcha.helpers.noise_dots',
+                           )
+# 图片大小
+CAPTCHA_IMAGE_SIZE = (100, 25)
+# 设置图片背景颜色
+CAPTCHA_BACKGROUND_COLOR = '#ffffff'
+# 图片中的文字为随机英文字母
+# CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.random_char_challenge'
+# 图片中的文字为英文单词
+# CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.word_challenge'
+# 图片中的文字为数字表达式
+CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.math_challenge'
+# 设置字符个数
+CAPTCHA_LENGTH = 4
+# 设置超时(minutes)
+CAPTCHA_TIMEOUT = 1

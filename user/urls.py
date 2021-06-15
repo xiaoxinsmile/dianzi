@@ -4,5 +4,6 @@ urlpatterns = [
     path('', loginView, name='login'),
     path('home/<int:page>.html', homeView, name='home'),
     path('logout.html', logoutView, name='logout'),
-    path('upload.html', uploadView, name='upload')
+    path('upload.html', uploadView, name='upload'),
+    path('ajax_val', ajax_val, name='ajax_val')
 ]

@@ -20,12 +20,14 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.core.paginator import EmptyPage
 from django.core.paginator import PageNotAnInteger
-
+from .form import CaptchaTestForm
 
 def loginView(request):
     user = MyUserCreationForm()
+    form = CaptchaTestForm()
+    form = CaptchaTestForm(request.POST)
     if request.method == 'POST':
-        if request.POST.get('loginUser', ''):
+        if request.POST.get('loginUser', '') and form.is_valid():
             u = request.POST.get('loginUser', '')
             p = request.POST.get('password', '')
             if MyUser.objects.filter(Q(username=u)):
@@ -243,3 +245,26 @@ def file_test(path):
         return False
     else:
         return True
+
+
+from django.shortcuts import render
+from django.contrib.auth import login
+# ajax接口，实现动态验证验证码
+from django.http import JsonResponse
+from captcha.models import CaptchaStore
+def ajax_val(request):
+    if request.is_ajax():
+        # 用户输入的验证码结果
+        r = request.GET['response']
+        # 隐藏域的value值
+        h = request.GET['hashkey']
+        cs = CaptchaStore.objects.filter(response=r, hashkey=h)
+        # 若存在cs，则验证成功，否则验证失败
+        if cs:
+            json_data = {'status':1}
+        else:
+            json_data = {'status':0}
+        return JsonResponse(json_data)
+    else:
+        json_data = {'status':0}
+        return JsonResponse(json_data)

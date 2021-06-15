@@ -30,6 +30,8 @@ urlpatterns = [
     re_path('static/(?P<path>.*)', serve, {'document_root': settings.STATIC_ROOT}, name='static'),
     # 定义媒体资源的路由信息
     re_path('media/(?P<path>.*)', serve, {'document_root': settings.MEDIA_ROOT}, name='media'),
+    # 导入Django Simple Captcha的路由，生成图片地址
+    path('captcha/', include('captcha.urls'))
 ]
 
 

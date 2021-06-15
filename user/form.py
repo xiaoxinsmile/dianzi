@@ -7,7 +7,7 @@ class MyUserCreationForm(UserCreationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['password1'].widget = forms.PasswordInput(
-            attrs={'class': 'txt tabInput', 'placeholder': '密码,4-16位数字/字母/符号(空格除外)'})
+            attrs={'class': 'txt tabInput', 'placeholder': '密码,4-16位数字/字母/符号(除空格)'})
         self.fields['password2'].widget = forms.PasswordInput(attrs={'class': 'txt tabInput', 'placeholder': '重复密码'})
 
     class Meta(UserCreationForm.Meta):
@@ -17,3 +17,9 @@ class MyUserCreationForm(UserCreationForm):
             'email': forms.widgets.TextInput(attrs={'class': 'txt tabInput', 'placeholder': '邮箱'}),
             'username': forms.widgets.TextInput(attrs={'class': 'txt tabInput', 'placeholder': '用户名'}),
         }
+
+
+from captcha.fields import CaptchaField
+class CaptchaTestForm(forms.Form):
+    captcha = CaptchaField()
+
